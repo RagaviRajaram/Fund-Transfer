@@ -1072,102 +1072,39 @@ pipeline {
         // ============================================================
 
         stage('Playwright UI Tests') {
-
             steps {
-
                 echo '=========================================='
                 echo 'PLAYWRIGHT UI TESTS'
                 echo '=========================================='
 
                 bat '''
-                    @echo off
-
-                    echo Playwright directory:
-                    echo %PLAYWRIGHT_DIR%
-
-                    if not exist "%PLAYWRIGHT_DIR%" (
-
-                        echo ERROR: Playwright directory not found.
-
-                        echo %PLAYWRIGHT_DIR%
-
-                        exit /b 1
-                    )
-
-                    cd /d "%PLAYWRIGHT_DIR%"
-
-                    echo.
-                    echo Current directory:
+                    echo Current workspace:
                     cd
 
                     echo.
                     echo ==========================================
-                    echo PACKAGE.JSON
+                    echo PLAYWRIGHT JAVA TEST
                     echo ==========================================
 
-                    if not exist package.json (
+                    echo Running Maven tests...
 
-                        echo ERROR: package.json not found.
+                    call mvn test
 
-                        dir
-
-                        exit /b 1
-                    )
-
-                    echo package.json found.
-
-                    echo.
-                    echo ==========================================
-                    echo INSTALLING PLAYWRIGHT DEPENDENCIES
-                    echo ==========================================
-
-                    npm install
-
-                    if errorlevel 1 (
-
-                        echo ERROR: npm install failed.
-
-                        exit /b 1
-                    )
-
-                    echo.
-                    echo ==========================================
-                    echo RUNNING PLAYWRIGHT TEST
-                    echo ==========================================
-
-                    npx playwright test tests/05-home-quiz-flow.spec.js --headed --project=chromium
-
-                    set PW_EXIT=%errorlevel%
-
-                    echo.
-                    echo Playwright exit code:
-                    echo %PW_EXIT%
-
-                    if %PW_EXIT% NEQ 0 (
-
+                    if %ERRORLEVEL% NEQ 0 (
                         echo.
                         echo ==========================================
-                        echo PLAYWRIGHT TEST FAILED
+                        echo PLAYWRIGHT TESTS FAILED
                         echo ==========================================
-
-                        if exist playwright-report\\index.html (
-
-                            echo Opening Playwright report...
-
-                            start "" playwright-report\\index.html
-                        )
-
-                        exit /b %PW_EXIT%
+                        exit /b %ERRORLEVEL%
                     )
 
                     echo.
                     echo ==========================================
-                    echo PLAYWRIGHT TEST PASSED
+                    echo PLAYWRIGHT TESTS PASSED
                     echo ==========================================
                 '''
             }
         }
-    }
 
 
     // ================================================================
