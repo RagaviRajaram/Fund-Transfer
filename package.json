@@ -1,0 +1,9 @@
+{
+  "name": "node-starter",
+  "private": true,
+  "scripts": {},
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.3.0"
+  }
+}
